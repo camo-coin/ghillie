@@ -121,7 +121,7 @@ Rectangle {
                 property int maxWidth: bar.width
                 width: (maxWidth * fillLevel) / 100
                 radius: 8
-                color: "#E0A63A"
+                color: "#F58A1F"
             }
 
             Rectangle {
