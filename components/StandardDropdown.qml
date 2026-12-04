@@ -223,7 +223,7 @@ ColumnLayout {
                                 font.family: MoneroComponents.Style.fontRegular.name
                                 font.bold: false
                                 font.pixelSize: fontItemSize
-                                color: itemArea.containsMouse || index === columnid.currentIndex || itemArea.containsMouse ? "#E0A63A" : "#FFFFFF"
+                                color: itemArea.containsMouse || index === columnid.currentIndex || itemArea.containsMouse ? "#F58A1F" : "#FFFFFF"
                                 text: qsTr(column1) + translationManager.emptyString
                             }
 

@@ -17,7 +17,7 @@ QtObject {
     property QtObject fontMonoRegular: FontLoader { id: _fontMonoRegular; source: "qrc:/fonts/JetBrainsMono-Regular.ttf"; }
 
     property string grey: "#404040"
-    property string orange: "#E0A63A"
+    property string orange: "#F58A1F"
     property string white: "#FFFFFF"
     property string green: "#8FA37A"
     property string moneroGrey: "#4C4C4C"
@@ -101,7 +101,7 @@ QtObject {
     property string _b_inputBorderColorInActive: "#2E4034"
     property string _b_inputBorderColorInvalid: "#E5704B"
 
-    property string _b_buttonBackgroundColor: "#E0A63A"
+    property string _b_buttonBackgroundColor: "#F58A1F"
     property string _b_buttonBackgroundColorHover: "#EDB955"
     property string _b_buttonBackgroundColorDisabled: "#24332A"
     property string _b_buttonBackgroundColorDisabledHover: "#2E4034"
@@ -132,7 +132,7 @@ QtObject {
     property string _b_menuButtonGradientStart: "#11FFFFFF"
     property string _b_menuButtonGradientStop: "#00000000"
     property string _b_menuButtonTextColor: "#E7E9E2"
-    property string _b_menuButtonImageRightColorActive: "#E0A63A"
+    property string _b_menuButtonImageRightColorActive: "#F58A1F"
     property string _b_menuButtonImageRightColor: "#9AA593"
     property string _b_menuButtonImageRightSource: "qrc:///images/right.svg"
     property string _b_menuButtonImageDotArrowSource: "qrc:///images/arrow-right-medium-white.png"
@@ -195,7 +195,7 @@ QtObject {
     property string _w_menuButtonGradientStop: "#10FFFFFF"
     property string _w_menuButtonTextColor: "#787878"
     property string _w_menuButtonImageRightSource: "qrc:///images/right.svg"
-    property string _w_menuButtonImageRightColorActive: "#E0A63A"
+    property string _w_menuButtonImageRightColorActive: "#F58A1F"
     property string _w_menuButtonImageRightColor: "#808080"
     property string _w_menuButtonImageDotArrowSource: "qrc:///images/arrow-right-medium-white.png"
     property string _w_inlineButtonTextColor: "#4d4d4d"

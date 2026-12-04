@@ -293,7 +293,7 @@ Item {
                     font.pixelSize: 12
                     font.bold: false
                     color: "white"
-                    text: "<style type='text/css'>a {text-decoration: none; color: #E0A63A; font-size: 12px;}</style>%1: %2 <a href='#'>(%3)</a>"
+                    text: "<style type='text/css'>a {text-decoration: none; color: #F58A1F; font-size: 12px;}</style>%1: %2 <a href='#'>(%3)</a>"
                         .arg(qsTr("Currently selected address"))
                         .arg(Utils.htmlEscape(addressLabel))
                         .arg(qsTr("Change")) + translationManager.emptyString

@@ -185,7 +185,7 @@ Rectangle {
                         if(msg.toLowerCase().indexOf('error') >= 0){
                             color = MoneroComponents.Style.errorColor;
                         } else if (msg.toLowerCase().indexOf('warning') >= 0){
-                            color = "#E0A63A"
+                            color = "#F58A1F"
                         }
 
                         // format multi-lines

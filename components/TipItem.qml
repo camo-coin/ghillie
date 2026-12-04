@@ -49,7 +49,7 @@ Window {
         id: rect
         width: content.width + 12
         height: content.height + 17
-        color: "#E0A63A"
+        color: "#F58A1F"
         //radius: 3
 
         Image {
