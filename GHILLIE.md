@@ -43,6 +43,9 @@ Design reference: Ghillie mockups https://claude.ai/artifact/RfFeusuAaxrHQnLayoF
 - Nov 12: first test build (Intel Mac, CI) opened a CAMO stagenet wallet through a local camod and showed the right
   balance (5.0 CAMO). Fixed: network detection used Monero address letters; now C / Q / K-L. To do: QML tests in CI,
   Apple-silicon build, binary name `ghillie`, Monero logo/title, balance text overlap, Windows installer, Ghillie look.
+- Dec 5: engine (submodule `monero`) moved to CAMO **v1.0.0** (efebe06ad). A `v*` tag now makes CI build all four
+  desktop packages and open a DRAFT release with SHA256SUMS; sign it on the iMac (GPG + SLH-DSA), upload the
+  signatures, then publish.
 - Nov 12 (later): **v0.9.0 feature-complete for stagenet testing.** App is "Ghillie" (Ghillie.app / ghillie / ghillie.exe),
   Ghillie icons; look from the mockups (website palette, amber accent, Inter + JetBrains Mono body, VT323 pixel headings
   and balance, pixel-camo account card, GHILLIE title-bar logo); "Ghillie fee: 0 · never" on Send; Monero texts/links

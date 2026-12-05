@@ -1,6 +1,9 @@
 name: ci/gh-actions/ghillie
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 # a newer push cancels builds still running for an older one (Mac builds take ~2 h)
 concurrency:
@@ -253,3 +256,30 @@ jobs:
       with:
         name: ${{ env.OUTPUT }}
         path: ${{ github.workspace }}/${{ env.OUTPUT }}
+
+  # On a v* tag: package the four desktop builds and open a DRAFT release with SHA256SUMS.
+  # Anthony signs SHA256SUMS on the iMac (GPG + SLH-DSA), uploads the signatures, then publishes by hand.
+  release-draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos-bundle, macos-bundle-intel, docker-linux-static, docker-windows-static]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v5
+      with:
+        path: art
+    - name: package
+      run: |
+        V="${GITHUB_REF_NAME}"
+        mkdir out
+        cp art/macos-bundle/Ghillie.tar "out/Ghillie-${V}-mac-apple-silicon.tar"
+        cp art/macos-bundle-intel/Ghillie.tar "out/Ghillie-${V}-mac-intel.tar"
+        d="Ghillie-${V}-linux-x64"; mkdir "$d" && cp art/docker-linux-static/* "$d/" && chmod +x "$d"/* && tar -cjf "out/$d.tar.bz2" "$d"
+        d="Ghillie-${V}-windows-x64"; mkdir "$d" && cp art/docker-windows-static/* "$d/" && zip -qr "out/$d.zip" "$d"
+        cd out && sha256sum Ghillie-* > SHA256SUMS && cat SHA256SUMS
+        echo '```' >> $GITHUB_STEP_SUMMARY; cat SHA256SUMS >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY
+    - name: draft release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh release create "${GITHUB_REF_NAME}" out/* --repo "${GITHUB_REPOSITORY}" --draft --verify-tag --title "Ghillie ${GITHUB_REF_NAME} (desktop)" --notes "Draft, signatures to be added."
