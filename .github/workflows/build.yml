@@ -258,7 +258,7 @@ jobs:
         path: ${{ github.workspace }}/${{ env.OUTPUT }}
 
   # On a v* tag: package the four desktop builds and open a DRAFT release with SHA256SUMS.
-  # Anthony signs SHA256SUMS on the iMac (GPG + SLH-DSA), uploads the signatures, then publishes by hand.
+  # Gh0st signs SHA256SUMS on the iMac (GPG + SLH-DSA), uploads the signatures, then publishes by hand.
   release-draft:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [macos-bundle, macos-bundle-intel, docker-linux-static, docker-windows-static]
