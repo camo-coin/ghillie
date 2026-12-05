@@ -99,9 +99,6 @@ if(APPLE OR (WIN32 AND NOT STATIC))
             libzmq.dll
             #platform files
             libgcc_s_seh-1.dll
-            #openssl files
-            libssl-3-x64.dll
-            libcrypto-3-x64.dll
             #icu
             libicudt78.dll
             libicuin78.dll
@@ -116,6 +113,9 @@ if(APPLE OR (WIN32 AND NOT STATIC))
         endif()
 
         list(TRANSFORM WIN_DEPLOY_DLLS PREPEND "$ENV{MSYSTEM_PREFIX}/bin/")
+        # OpenSSL DLL names carry the major version (libssl-3-x64.dll, libssl-4-x64.dll): take whatever MSYS2 ships
+        file(GLOB WIN_OPENSSL_DLLS "$ENV{MSYSTEM_PREFIX}/bin/libssl-*-x64.dll" "$ENV{MSYSTEM_PREFIX}/bin/libcrypto-*-x64.dll")
+        list(APPEND WIN_DEPLOY_DLLS ${WIN_OPENSSL_DLLS})
         add_custom_command(TARGET deploy
                            POST_BUILD
                            COMMAND ${CMAKE_COMMAND} -E copy ${WIN_DEPLOY_DLLS} "$<TARGET_FILE_DIR:monero-wallet-gui>"
