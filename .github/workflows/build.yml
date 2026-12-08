@@ -137,9 +137,15 @@ jobs:
       run: |
         B=build/bin/Ghillie.app/Contents
         test -x "$B/MacOS/camod"
+        bad=0
         for f in "$B/MacOS/camod" "$B/MacOS/Ghillie" "$B"/Frameworks/*.dylib; do
-          if otool -L "$f" | tail -n +2 | grep -E '/usr/local/|/opt/homebrew/'; then echo "::error::$f links outside the app bundle"; exit 1; fi
+          id=$(otool -D "$f" | sed -n 2p)   # a dylib's own install name is not a dependency
+          for d in $(otool -L "$f" | tail -n +2 | awk '{print $1}'); do
+            [ "$d" = "$id" ] && continue
+            case "$d" in /usr/local/*|/opt/homebrew/*) echo "::error::$f needs $d (outside the app bundle)"; bad=1;; esac
+          done
         done
+        [ "$bad" = 0 ]
         "$B/MacOS/camod" --version
     - name: create .tar
       run: tar -cf Ghillie.tar Ghillie.app
@@ -197,9 +203,15 @@ jobs:
       run: |
         B=build/bin/Ghillie.app/Contents
         test -x "$B/MacOS/camod"
+        bad=0
         for f in "$B/MacOS/camod" "$B/MacOS/Ghillie" "$B"/Frameworks/*.dylib; do
-          if otool -L "$f" | tail -n +2 | grep -E '/usr/local/|/opt/homebrew/'; then echo "::error::$f links outside the app bundle"; exit 1; fi
+          id=$(otool -D "$f" | sed -n 2p)   # a dylib's own install name is not a dependency
+          for d in $(otool -L "$f" | tail -n +2 | awk '{print $1}'); do
+            [ "$d" = "$id" ] && continue
+            case "$d" in /usr/local/*|/opt/homebrew/*) echo "::error::$f needs $d (outside the app bundle)"; bad=1;; esac
+          done
         done
+        [ "$bad" = 0 ]
         "$B/MacOS/camod" --version
     - name: create .tar
       run: tar -cf Ghillie.tar Ghillie.app
