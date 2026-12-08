@@ -133,6 +133,14 @@ jobs:
       working-directory: build
     - name: check qml startup
       run: build/bin/Ghillie.app/Contents/MacOS/Ghillie --check-qml
+    - name: check bundled camod is self-contained (no Homebrew paths)
+      run: |
+        B=build/bin/Ghillie.app/Contents
+        test -x "$B/MacOS/camod"
+        for f in "$B/MacOS/camod" "$B/MacOS/Ghillie" "$B"/Frameworks/*.dylib; do
+          if otool -L "$f" | tail -n +2 | grep -E '/usr/local/|/opt/homebrew/'; then echo "::error::$f links outside the app bundle"; exit 1; fi
+        done
+        "$B/MacOS/camod" --version
     - name: create .tar
       run: tar -cf Ghillie.tar Ghillie.app
       working-directory: build/bin
@@ -185,6 +193,14 @@ jobs:
       working-directory: build
     - name: check qml startup
       run: build/bin/Ghillie.app/Contents/MacOS/Ghillie --check-qml
+    - name: check bundled camod is self-contained (no Homebrew paths)
+      run: |
+        B=build/bin/Ghillie.app/Contents
+        test -x "$B/MacOS/camod"
+        for f in "$B/MacOS/camod" "$B/MacOS/Ghillie" "$B"/Frameworks/*.dylib; do
+          if otool -L "$f" | tail -n +2 | grep -E '/usr/local/|/opt/homebrew/'; then echo "::error::$f links outside the app bundle"; exit 1; fi
+        done
+        "$B/MacOS/camod" --version
     - name: create .tar
       run: tar -cf Ghillie.tar Ghillie.app
       working-directory: build/bin
