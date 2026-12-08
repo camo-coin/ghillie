@@ -133,6 +133,20 @@ jobs:
       working-directory: build
     - name: check qml startup
       run: build/bin/Ghillie.app/Contents/MacOS/Ghillie --check-qml
+    - name: check bundled camod is self-contained (no Homebrew paths)
+      run: |
+        B=build/bin/Ghillie.app/Contents
+        test -x "$B/MacOS/camod"
+        bad=0
+        for f in "$B/MacOS/camod" "$B/MacOS/Ghillie" "$B"/Frameworks/*.dylib; do
+          id=$(otool -D "$f" | sed -n 2p)   # a dylib's own install name is not a dependency
+          for d in $(otool -L "$f" | tail -n +2 | awk '{print $1}'); do
+            [ "$d" = "$id" ] && continue
+            case "$d" in /usr/local/*|/opt/homebrew/*) echo "::error::$f needs $d (outside the app bundle)"; bad=1;; esac
+          done
+        done
+        [ "$bad" = 0 ]
+        "$B/MacOS/camod" --version
     - name: create .tar
       run: tar -cf Ghillie.tar Ghillie.app
       working-directory: build/bin
@@ -185,6 +199,20 @@ jobs:
       working-directory: build
     - name: check qml startup
       run: build/bin/Ghillie.app/Contents/MacOS/Ghillie --check-qml
+    - name: check bundled camod is self-contained (no Homebrew paths)
+      run: |
+        B=build/bin/Ghillie.app/Contents
+        test -x "$B/MacOS/camod"
+        bad=0
+        for f in "$B/MacOS/camod" "$B/MacOS/Ghillie" "$B"/Frameworks/*.dylib; do
+          id=$(otool -D "$f" | sed -n 2p)   # a dylib's own install name is not a dependency
+          for d in $(otool -L "$f" | tail -n +2 | awk '{print $1}'); do
+            [ "$d" = "$id" ] && continue
+            case "$d" in /usr/local/*|/opt/homebrew/*) echo "::error::$f needs $d (outside the app bundle)"; bad=1;; esac
+          done
+        done
+        [ "$bad" = 0 ]
+        "$B/MacOS/camod" --version
     - name: create .tar
       run: tar -cf Ghillie.tar Ghillie.app
       working-directory: build/bin
