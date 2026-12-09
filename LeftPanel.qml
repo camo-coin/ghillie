@@ -61,6 +61,7 @@ Rectangle {
     signal advancedClicked()
     signal settingsClicked()
     signal addressBookClicked()
+    signal subscriptionsClicked()
     signal accountClicked()
 
     function selectItem(pos) {
@@ -69,6 +70,7 @@ Rectangle {
         else if(pos === "Transfer") menuColumn.previousButton = transferButton
         else if(pos === "Receive")  menuColumn.previousButton = receiveButton
         else if(pos === "AddressBook") menuColumn.previousButton = addressBookButton
+        else if(pos === "Subscriptions") menuColumn.previousButton = subscriptionsButton
         else if(pos === "Settings") menuColumn.previousButton = settingsButton
         else if(pos === "Advanced") menuColumn.previousButton = advancedButton
         else if(pos === "Account") menuColumn.previousButton = accountButton
@@ -425,6 +427,29 @@ Rectangle {
 
             MoneroComponents.MenuButtonDivider {
                 visible: addressBookButton.present
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: 20
+            }
+
+            // ------------- Subscriptions tab (CAMO) ---------------
+            MoneroComponents.MenuButton {
+                id: subscriptionsButton
+                anchors.left: parent.left
+                anchors.right: parent.right
+                text: (appWindow.subscriptionsDue > 0 ? qsTr("Subscriptions (%1 due)").arg(appWindow.subscriptionsDue)
+                                                      : qsTr("Subscriptions")) + translationManager.emptyString
+                symbol: ""
+                under: transferButton
+                onClicked: {
+                    parent.previousButton.checked = false
+                    parent.previousButton = subscriptionsButton
+                    panel.subscriptionsClicked()
+                }
+            }
+
+            MoneroComponents.MenuButtonDivider {
+                visible: subscriptionsButton.present
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.leftMargin: 20

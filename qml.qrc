@@ -25,6 +25,7 @@
         <file>pages/Transfer.qml</file>
         <file>pages/History.qml</file>
         <file>pages/AddressBook.qml</file>
+        <file>pages/Subscriptions.qml</file>
         <file>pages/Mining.qml</file>
         <file>components/ContextMenu.qml</file>
         <file>components/ContextMenuItem.qml</file>
@@ -176,6 +177,7 @@
         <file>components/TextPlain.qml</file>
         <file>components/TextPlainArea.qml</file>
         <file>js/TxUtils.js</file>
+        <file>js/Subscriptions.js</file>
         <file>images/warning.png</file>
         <file>images/warning@2x.png</file>
         <file>js/Windows.js</file>
