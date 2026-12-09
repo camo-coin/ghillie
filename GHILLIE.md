@@ -44,6 +44,11 @@ Design reference: Ghillie mockups https://claude.ai/artifact/RfFeusuAaxrHQnLayoF
   balance (5.0 CAMO). Fixed: network detection used Monero address letters; now C / Q / K-L. To do: QML tests in CI,
   Apple-silicon build, binary name `ghillie`, Monero logo/title, balance text overlap, Windows installer, Ghillie look.
 - Dec 5 (later): v0.9.1 = engine on CAMO **v1.0.1** (ead33d9, launch-day clock rule: mining opens 18:00 UTC).
+- Dec 9: **Subscriptions** (left menu, under Send): saved weekly or monthly payments, the same rules as Ghillie for phones
+  (`js/Subscriptions.js`, tests `node tests/subscriptions_test.js`, also in CI). Never automatic: when one is due the menu
+  shows "(N due)" and a status message appears on opening the wallet; **Pay** opens Send filled in, and a send to that
+  address and amount marks it paid for the week/month. Kept in the wallet's own cache (setCacheAttribute). For the next
+  release after launch.
 - Dec 8: v0.9.2 = Mac fix: the bundled `camod` was linked to Homebrew Boost (`/usr/local/opt/boost`), so the built-in node failed on Macs without Homebrew ("Daemon failed to start"). `macdeployqt` now also packages `camod` (`-executable=`), CI fails if any bundled binary links to `/usr/local` or `/opt/homebrew`, and the error text says `camod`.
 - Dec 5: engine (submodule `monero`) moved to CAMO **v1.0.0** (efebe06ad). A `v*` tag now makes CI build all four
   desktop packages and open a DRAFT release with SHA256SUMS; sign it on the iMac (GPG + SLH-DSA), upload the
