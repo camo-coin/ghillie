@@ -4,12 +4,12 @@ Ghillie is CAMO's wallet. **Ghillie desktop v0.9** is a fork of Monero's desktop
 `v0.18.5.4`, full upstream history kept for BSD-3 attribution), rebranded and restyled for CAMO. It ships for
 mainnet launch on Dec 15, 2026 (Mac, Windows, Linux). Mobile and the remote-mining features come in 2027.
 
-Owner: Gh0st (GitHub thedifference7717-sys). CAMO node repo: `thedifference7717-sys/camo`.
+Owner: Gh0st (GitHub org camo-coin). CAMO node repo: `camo-coin/camo`.
 Design reference: Ghillie mockups https://claude.ai/artifact/RfFeusuAaxrHQnLayoFgVM
 
 ## Ground rules
 - **Never change wallet cryptography or transaction logic.** All of it lives in libwallet, which comes from the CAMO
-  repo (the `monero` submodule points at `thedifference7717-sys/camo`). Ghillie changes names, look, defaults and
+  repo (the `monero` submodule points at `camo-coin/camo`). Ghillie changes names, look, defaults and
   removes Monero-specific services. Nothing else.
 - Keep Monero copyright headers and `LICENSE` (BSD-3). Add CAMO lines; never remove Monero's.
 - **No fee on sends, ever** (an extra output would fingerprint Ghillie transactions). Show "Ghillie fee: 0 · never".

@@ -1,6 +1,6 @@
 [submodule "monero"]
 	path = monero
-	url = https://github.com/thedifference7717-sys/camo
+	url = https://github.com/camo-coin/camo
 	ignore = all
 [submodule "external/quirc"]
 	path = external/quirc
