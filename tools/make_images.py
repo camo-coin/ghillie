@@ -4,7 +4,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 G = sys.argv[1]            # ghillie repo
 BR = sys.argv[2]           # camo/contrib/camo/branding
 VT = G + "/fonts/VT323-Regular.ttf"
-icon = Image.open(BR + "/ghillie/ghillie-icon-1024.png").convert("RGBA")
+# blaze-orange icon, rendered from BR/ghillie/ghillie-icon-blaze.svg (1024 px)
+icon = Image.open(G + "/images/ghillie-icon-blaze-1024.png").convert("RGBA")
 camo = Image.open(BR + "/camo-logo-1024.png").convert("RGBA")
 
 def notch_mask(w, h, n):
@@ -27,8 +28,16 @@ def camo_field(w, h, cell, palette, seed):
         for gx in range(gw):
             v = big.getpixel((gx, gy)) * 0.93 + detail.getpixel((gx, gy)) * 0.07
             idx = min(len(palette) - 1, int(v / 256 * len(palette)))
-            d.rectangle([gx * cell, gy * cell, gx * cell + cell - 1, gy * cell + cell - 1], fill=palette[idx])
+            c = palette[idx]
+            r = rnd.random()                  # rare blaze-orange "threads", like camocoin.org
+            if r > 0.988:
+                c = mix(ORANGE, c, 0.75 if r > 0.995 else 0.4)
+            d.rectangle([gx * cell, gy * cell, gx * cell + cell - 1, gy * cell + cell - 1], fill=c)
     return img
+
+ORANGE = (0xF5, 0x8A, 0x1F)
+def mix(a, b, t):
+    return tuple(int(x * t + y * (1 - t)) for x, y in zip(a, b))
 
 def tint(hexc, base):
     c = tuple(int(hexc[i:i + 2], 16) for i in (1, 3, 5))
@@ -92,4 +101,10 @@ w, h = 132, 22
 img = Image.new("LA", (w, h), (0, 0)); d = ImageDraw.Draw(img); d.fontmode = "1"
 d.text((0, 11), "GHILLIE", font=ImageFont.truetype(VT, 24), fill=(255, 255), anchor="lm")
 img.save(f"{G}/images/moneroLogo_white.png")
+# app icons + splash icon in blaze orange
+for n in (16, 24, 32, 48, 64, 96, 128, 256):
+    icon.resize((n, n), Image.LANCZOS).save(f"{G}/images/appicons/{n}x{n}.png")
+icon.resize((256, 256), Image.LANCZOS).save(f"{G}/images/ghillie-icon-256.png")
+icon.save(f"{G}/images/appicon.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+icon.save(f"{G}/images/appicon.icns")
 print("ok")
