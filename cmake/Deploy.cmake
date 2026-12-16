@@ -99,12 +99,6 @@ if(APPLE OR (WIN32 AND NOT STATIC))
             libzmq.dll
             #platform files
             libgcc_s_seh-1.dll
-            #icu
-            libicudt78.dll
-            libicuin78.dll
-            libicuio78.dll
-            libicutu78.dll
-            libicuuc78.dll
         )
 
         # Boost Regex is header-only since 1.77
@@ -116,6 +110,15 @@ if(APPLE OR (WIN32 AND NOT STATIC))
         # OpenSSL DLL names carry the major version (libssl-3-x64.dll, libssl-4-x64.dll): take whatever MSYS2 ships
         file(GLOB WIN_OPENSSL_DLLS "$ENV{MSYSTEM_PREFIX}/bin/libssl-*-x64.dll" "$ENV{MSYSTEM_PREFIX}/bin/libcrypto-*-x64.dll")
         list(APPEND WIN_DEPLOY_DLLS ${WIN_OPENSSL_DLLS})
+        # ICU DLL names carry the ICU version (libicuuc78.dll, libicuuc79.dll): take whatever MSYS2 ships
+        file(GLOB WIN_ICU_DLLS
+             "$ENV{MSYSTEM_PREFIX}/bin/libicudt[0-9]*.dll" "$ENV{MSYSTEM_PREFIX}/bin/libicuin[0-9]*.dll"
+             "$ENV{MSYSTEM_PREFIX}/bin/libicuio[0-9]*.dll" "$ENV{MSYSTEM_PREFIX}/bin/libicutu[0-9]*.dll"
+             "$ENV{MSYSTEM_PREFIX}/bin/libicuuc[0-9]*.dll")
+        if (NOT WIN_ICU_DLLS)
+            message(FATAL_ERROR "No ICU DLLs found in $ENV{MSYSTEM_PREFIX}/bin")
+        endif()
+        list(APPEND WIN_DEPLOY_DLLS ${WIN_ICU_DLLS})
         add_custom_command(TARGET deploy
                            POST_BUILD
                            COMMAND ${CMAKE_COMMAND} -E copy ${WIN_DEPLOY_DLLS} "$<TARGET_FILE_DIR:monero-wallet-gui>"
