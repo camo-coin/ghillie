@@ -77,8 +77,6 @@ if(APPLE OR (WIN32 AND NOT STATIC))
             libtiff-6.dll
             libstdc++-6.dll
             libpng16-16.dll
-            libpcre16-0.dll
-            libpcre-1.dll
             libmng-2.dll
             liblzma-5.dll
             liblcms2-2.dll
@@ -110,6 +108,9 @@ if(APPLE OR (WIN32 AND NOT STATIC))
         # OpenSSL DLL names carry the major version (libssl-3-x64.dll, libssl-4-x64.dll): take whatever MSYS2 ships
         file(GLOB WIN_OPENSSL_DLLS "$ENV{MSYSTEM_PREFIX}/bin/libssl-*-x64.dll" "$ENV{MSYSTEM_PREFIX}/bin/libcrypto-*-x64.dll")
         list(APPEND WIN_DEPLOY_DLLS ${WIN_OPENSSL_DLLS})
+        # Old PCRE (pcre1) was dropped from MSYS2 in Dec 2026; Qt and GLib use pcre2. Copy pcre1 only if still present.
+        file(GLOB WIN_PCRE1_DLLS "$ENV{MSYSTEM_PREFIX}/bin/libpcre-[0-9]*.dll" "$ENV{MSYSTEM_PREFIX}/bin/libpcre16-[0-9]*.dll")
+        list(APPEND WIN_DEPLOY_DLLS ${WIN_PCRE1_DLLS})
         # ICU DLL names carry the ICU version (libicuuc78.dll, libicuuc79.dll): take whatever MSYS2 ships
         file(GLOB WIN_ICU_DLLS
              "$ENV{MSYSTEM_PREFIX}/bin/libicudt[0-9]*.dll" "$ENV{MSYSTEM_PREFIX}/bin/libicuin[0-9]*.dll"
