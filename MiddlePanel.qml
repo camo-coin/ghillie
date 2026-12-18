@@ -60,6 +60,7 @@ Rectangle {
     property Advanced advancedView: Advanced { }
     property Settings settingsView: Settings { }
     property AddressBook addressBookView: AddressBook { }
+    property Subscriptions subscriptionsView: Subscriptions { }
     property Keys keysView: Keys { }
     property Account accountView: Account { }
 
@@ -143,6 +144,10 @@ Rectangle {
                 name: "AddressBook"
                 PropertyChanges { target: root; currentView: addressBookView }
                 PropertyChanges { target: mainFlickable; contentHeight: addressBookView.addressbookHeight + 80 }
+            }, State {
+                name: "Subscriptions"
+                PropertyChanges { target: root; currentView: subscriptionsView }
+                PropertyChanges { target: mainFlickable; contentHeight: subscriptionsView.subscriptionsHeight + 80 }
             }, State {
                 name: "Advanced"
                 PropertyChanges { target: root; currentView: advancedView }

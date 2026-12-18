@@ -125,6 +125,14 @@ ApplicationWindow {
     // true if wallet ever synchronized
     property bool walletInitialized : false
 
+    // CAMO subscriptions: how many are due (left menu), and the one a Pay click opened Send for
+    property int subscriptionsDue: 0
+    property var pendingSubscription: null
+    function updateSubscriptionsDue() {
+        middlePanel.subscriptionsView.load();
+        subscriptionsDue = middlePanel.subscriptionsView.dueCount();
+    }
+
     // Current selected address / subaddress / (Receive/Account page)
     property var current_address
     property var current_address_label: "Primary"
@@ -562,6 +570,11 @@ ApplicationWindow {
 
         // wallet opened successfully, subscribing for wallet updates
         connectWallet(wallet)
+
+        // CAMO subscriptions: say so when a saved payment is due (nothing is ever sent automatically)
+        updateSubscriptionsDue();
+        if (subscriptionsDue > 0)
+            appWindow.showStatusMessage(qsTr("%1 subscription payment(s) due: see Subscriptions").arg(subscriptionsDue), 8);
 
         // Force switch normal view
         rootItem.state = "normal";
@@ -1074,6 +1087,17 @@ ApplicationWindow {
                 for (var i = 0; i < txid.length; ++i)
                     currentWallet.setUserNote(txid[i], txConfirmationPopup.transactionDescription);
             }
+
+            // CAMO subscriptions: a send opened from "Pay" (same address and amount) marks that payment as paid
+            var sub = appWindow.pendingSubscription;
+            if (sub && txConfirmationPopup.recipients.length === 1 &&
+                    txConfirmationPopup.recipients[0].address === sub.address &&
+                    walletManager.amountFromString(txConfirmationPopup.recipients[0].amount) === walletManager.amountFromString(sub.amount)) {
+                middlePanel.subscriptionsView.load();
+                middlePanel.subscriptionsView.markPaid(sub.id);
+                updateSubscriptionsDue();
+            }
+            appWindow.pendingSubscription = null;
 
             // Clear tx fields
             middlePanel.transferView.clearFields()
@@ -1951,6 +1975,12 @@ ApplicationWindow {
 
                 onAddressBookClicked: {
                     middlePanel.state = "AddressBook";
+                    middlePanel.flickable.contentY = 0;
+                    updateBalance();
+                }
+
+                onSubscriptionsClicked: {
+                    middlePanel.state = "Subscriptions";
                     middlePanel.flickable.contentY = 0;
                     updateBalance();
                 }

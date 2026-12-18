@@ -44,6 +44,8 @@ jobs:
     - uses: actions/checkout@v7
       with:
         submodules: recursive
+    - name: subscriptions logic tests (js/Subscriptions.js)
+      run: node tests/subscriptions_test.js
     - name: remove bundled boost
       run: sudo rm -rf /usr/local/share/boost
     - name: set apt conf
