@@ -50,7 +50,16 @@ void IPC::bind(){
         // to the same pipe at the same time, but any connections will go to one of the server.
 #ifdef Q_OS_UNIX
         qDebug() << QString("Unable to start IPC server in \"%1\": \"%2\". Retrying.").arg(path).arg(this->m_server->errorString());
-        if(this->m_socketFile.exists()){
+        // Ghillie: only take over a stale socket. If another instance answers on it, leave it alone instead of
+        // unlinking a live server's socket and silently taking its payment links.
+        QLocalSocket probe;
+        probe.connectToServer(path);
+        const bool alive = probe.waitForConnected(500);
+        probe.abort();
+        if(alive){
+            qDebug() << QString("IPC server already running in \"%1\"; not taking it over.").arg(path);
+        }
+        else if(this->m_socketFile.exists()){
             QFile file(path);
             file.remove();
 
