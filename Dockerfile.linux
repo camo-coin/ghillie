@@ -130,11 +130,11 @@ RUN git clone -b VER-2-10-2 --depth 1 https://gitlab.freedesktop.org/freetype/fr
     make -j$THREADS install && \
     rm -rf $(pwd)
 
-RUN wget https://github.com/libexpat/libexpat/releases/download/R_2_4_8/expat-2.4.8.tar.bz2 && \
-    echo "a247a7f6bbb21cf2ca81ea4cbb916bfb9717ca523631675f99b3d4a5678dcd16 expat-2.4.8.tar.bz2" | sha256sum -c && \
-    tar -xf expat-2.4.8.tar.bz2 && \
-    rm expat-2.4.8.tar.bz2 && \
-    cd expat-2.4.8 && \
+RUN wget https://github.com/libexpat/libexpat/releases/download/R_2_8_5/expat-2.8.5.tar.bz2 && \
+    echo "952c03c33a6b337f12dae7a9b0f9dee86f867550d35c994d6bdaaddd37dc8454 expat-2.8.5.tar.bz2" | sha256sum -c && \
+    tar -xf expat-2.8.5.tar.bz2 && \
+    rm expat-2.8.5.tar.bz2 && \
+    cd expat-2.8.5 && \
     ./configure --enable-static --disable-shared --prefix=/usr && \
     make -j$THREADS && \
     make -j$THREADS install && \
@@ -165,21 +165,21 @@ RUN wget https://archives.boost.io/release/1.80.0/source/boost_1_80_0.tar.gz && 
     ./b2 --with-atomic --with-system --with-filesystem --with-thread --with-date_time --with-chrono --with-regex --with-serialization --with-program_options --with-locale variant=release link=static runtime-link=static cflags="${CFLAGS}" cxxflags="${CXXFLAGS}" install -a --prefix=/usr && \
     rm -rf $(pwd)
 
-RUN wget https://www.openssl.org/source/openssl-1.1.1u.tar.gz && \
-    echo "e2f8d84b523eecd06c7be7626830370300fbcc15386bf5142d72758f6963ebc6 openssl-1.1.1u.tar.gz" | sha256sum -c && \
-    tar -xzf openssl-1.1.1u.tar.gz && \
-    rm openssl-1.1.1u.tar.gz && \
-    cd openssl-1.1.1u && \
+RUN wget https://github.com/openssl/openssl/releases/download/openssl-3.0.22/openssl-3.0.22.tar.gz && \
+    echo "67ebca7e50d17383028045486653492195b83db95f8558709701bb47b5c1ef81 openssl-3.0.22.tar.gz" | sha256sum -c && \
+    tar -xzf openssl-3.0.22.tar.gz && \
+    rm openssl-3.0.22.tar.gz && \
+    cd openssl-3.0.22 && \
     ./config no-shared no-zlib-dynamic --prefix=/usr --openssldir=/etc/ssl && \
     make -j$THREADS && \
     make -j$THREADS install && \
     rm -rf $(pwd)
 
-RUN wget https://www.nlnetlabs.nl/downloads/unbound/unbound-1.16.2.tar.gz && \
-    echo "2e32f283820c24c51ca1dd8afecfdb747c7385a137abe865c99db4b257403581 unbound-1.16.2.tar.gz" | sha256sum -c && \
-    tar -xzf unbound-1.16.2.tar.gz && \
-    rm unbound-1.16.2.tar.gz && \
-    cd unbound-1.16.2 && \
+RUN wget https://www.nlnetlabs.nl/downloads/unbound/unbound-1.26.1.tar.gz && \
+    echo "35a6dc0e425a9282c3426d9a3043144011bf0534aed4b73ab62c52aee0af1503 unbound-1.26.1.tar.gz" | sha256sum -c && \
+    tar -xzf unbound-1.26.1.tar.gz && \
+    rm unbound-1.26.1.tar.gz && \
+    cd unbound-1.26.1 && \
     ./configure --disable-shared --enable-static --without-pyunbound --with-libexpat=/usr --with-ssl=/usr --with-libevent=no --without-pythonmodule --disable-flto --with-pthreads --with-libunbound-only --with-pic && \
     make -j$THREADS && \
     make -j$THREADS install && \
@@ -250,9 +250,9 @@ RUN git clone -b libgpg-error-1.45 --depth 1 https://github.com/gpg/libgpg-error
     make -j$THREADS install && \
     rm -rf $(pwd)
 
-RUN git clone -b libgcrypt-1.10.1 --depth 1 https://github.com/gpg/libgcrypt && \
+RUN git clone -b libgcrypt-1.10.4 --depth 1 https://github.com/gpg/libgcrypt && \
     cd libgcrypt && \
-    git reset --hard ae0e567820c37f9640440b3cff77d7c185aa6742 && \
+    git reset --hard d365a41094571f2cce18f27b53ffdceb540f77bb && \
     ./autogen.sh && \
     ./configure --disable-shared --enable-static --disable-doc && \
     make -j$THREADS && \

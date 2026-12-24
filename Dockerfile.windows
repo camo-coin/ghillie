@@ -12,9 +12,9 @@ RUN apt update && \
 RUN update-alternatives --set x86_64-w64-mingw32-g++ $(which x86_64-w64-mingw32-g++-posix) && \
     update-alternatives --set x86_64-w64-mingw32-gcc $(which x86_64-w64-mingw32-gcc-posix)
 
-RUN git clone -b v0.18.5.4 --depth 1 https://github.com/monero-project/monero && \
+RUN git clone -b v1.0.2 --depth 1 https://github.com/camo-coin/camo monero && \
     cd monero && \
-    git reset --hard 85f036ba7019cd36f08e8a38a27c37ea7b522618 && \
+    git reset --hard 62ad312b95a61931b3cb21485f8704d150da023e && \
     cp -a contrib/depends / && \
     cd .. && \
     rm -rf monero
@@ -60,9 +60,9 @@ RUN git clone -b libgpg-error-1.38 --depth 1 https://github.com/gpg/libgpg-error
     cd .. && \
     rm -rf libgpg-error
 
-RUN git clone -b libgcrypt-1.8.5 --depth 1 https://github.com/gpg/libgcrypt && \
+RUN git clone -b libgcrypt-1.10.4 --depth 1 https://github.com/gpg/libgcrypt && \
     cd libgcrypt && \
-    git reset --hard 56606331bc2a80536db9fc11ad53695126007298 && \
+    git reset --hard d365a41094571f2cce18f27b53ffdceb540f77bb && \
     ./autogen.sh && \
     ./configure --disable-shared --enable-static --disable-doc \
     --host=x86_64-w64-mingw32 --prefix=/depends/x86_64-w64-mingw32 \
